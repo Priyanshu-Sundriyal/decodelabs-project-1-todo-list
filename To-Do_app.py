@@ -56,11 +56,13 @@ def toggle_done(tasks, task_id):
 
 
 def delete_task(tasks, task_id):
-    """Remove a task from the list."""
+    """Remove a task, then renumber the remaining tasks 1, 2, 3..."""
     task = find_by_id(tasks, task_id)
     if task is None:
         return None
     tasks.remove(task)  # DELETE FROM tasks WHERE id =
+    for new_id, t in enumerate(tasks, start=1):
+        t["id"] = new_id
     return task
 
 
